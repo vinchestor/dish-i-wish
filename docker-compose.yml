@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: dish_i_wish_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dish_i_wish
+      POSTGRES_USER: dish_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dish_user -d dish_i_wish"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
