@@ -30,10 +30,7 @@ orjson==3.11.3
 packaging==25.0
 pathspec==0.12.1
 platformdirs==4.4.0
-psycopg==3.3.9
-psycopg-binary==3.3.9
-psycopg2==2.9.10
-psycopg2-binary==2.9.10
+psycopg[binary]==3.3.9
 pycodestyle==2.14.0
 pydantic==2.11.9
 pydantic-extra-types==2.10.5
@@ -61,3 +58,4 @@ urllib3==2.5.0
 uvicorn==0.37.0
 watchfiles==1.1.0
 websockets==15.0.1
+openpyxl==3.1.5

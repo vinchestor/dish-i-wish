@@ -1,14 +1,19 @@
-@'
+
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Node
 node_modules/
 dist/
+.vite/
 
 # Environment
 .env
@@ -17,8 +22,18 @@ dist/
 
 # IDE
 .vscode/
+.idea/
 
 # OS
 .DS_Store
 Thumbs.db
-'@ | Set-Content .gitignore
+
+# Logs
+*.log
+
+# Temporary Excel files
+~$*.xlsx
+
+# Database backups
+*.dump
+*.backup

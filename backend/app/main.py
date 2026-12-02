@@ -1,7 +1,11 @@
 
 from fastapi import FastAPI
 from sqlalchemy import text
+from pathlib import Path
+from app.api.catalogs import router as catalogs_router
 
+
+from fastapi.staticfiles import StaticFiles
 from app.db.session import engine
 
 app = FastAPI(
@@ -10,6 +14,13 @@ app = FastAPI(
     version="1.0.0",
 )
 
+STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
+app.include_router(catalogs_router)
+app.mount(
+    "/static",
+    StaticFiles(directory=STATIC_DIR),
+    name="static",
+)
 
 @app.get("/")
 def root():
